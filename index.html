@@ -45,9 +45,12 @@ button:active{transform:scale(.96)}
 .heart{position:fixed;bottom:-40px;z-index:3;pointer-events:none;color:var(--rose);animation:rise 4s ease-in forwards}
 @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.fly,.shoot,.heart{display:none}.stage{animation:none}}
+#mute{display:none;position:fixed;z-index:4;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:48px;height:48px;margin:0;padding:0;font-size:1.3rem;font-style:normal;background:rgba(20,4,15,.75)}
 </style>
 </head>
 <body>
+<audio id="song" src="kitty.mp4" loop preload="auto" playsinline></audio>
+<button id="mute" aria-label="Pause music">♫</button>
 <main>
   <div class="stage"><canvas id="c" role="img" aria-label="A blooming rose"></canvas></div>
   <div id="start">
@@ -141,6 +144,12 @@ function hearts(){
 let opened=false;
 function open(){
   if(opened)return;opened=true;
+  const song=$('song'),mute=$('mute');
+  const sync=()=>{mute.textContent=song.paused?'▶':'♫';mute.setAttribute('aria-label',song.paused?'Play music':'Pause music')};
+  song.onplay=song.onpause=sync;
+  song.onerror=()=>mute.style.display='none';
+  mute.onclick=()=>song.paused?song.play():song.pause();
+  if(!song.error){mute.style.display='block';song.play().catch(sync);}
   let t0;
   requestAnimationFrame(function step(now){
     t0??=now;const p=Math.min(1,(now-t0)/3200);
