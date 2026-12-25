@@ -1,263 +1,162 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>I'm Sorry, kitty ♥</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A rose for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
- *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;
-  font-family:Georgia,'Times New Roman',serif;color:#fff7fa}
- #stage{position:fixed;inset:0;
-  background:
-   radial-gradient(90% 60% at 50% 30%,rgba(255,77,141,.34),transparent 60%),
-   radial-gradient(70% 50% at 82% 82%,rgba(255,183,71,.20),transparent 60%),
-   radial-gradient(120% 100% at 50% 42%,#3a1030 0%,#1d0720 48%,#08020f 100%)}
- canvas{position:absolute;inset:0;width:100%;height:100%}
- #vig{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(112% 86% at 50% 44%,transparent 50%,rgba(4,0,10,.62) 90%,rgba(0,0,4,.94) 100%)}
- #kittyName{position:absolute;left:50%;top:35.5%;transform:translate(-50%,-50%);
-  z-index:3;text-align:center;font-style:italic;font-weight:700;
-  font-size:clamp(52px,15vw,96px);letter-spacing:1px;opacity:0;
-  color:#fff6dc;
-  filter:drop-shadow(0 4px 26px rgba(255,90,170,.75));padding:.08em .42em;border-radius:999px;background:radial-gradient(closest-side,rgba(40,4,34,.72),rgba(40,4,34,0));text-shadow:0 2px 18px rgba(60,0,40,.9);
-  animation:photoIn 2.4s cubic-bezier(.2,.8,.25,1) 3s forwards}
- #kittyName span{display:block;font-size:.42em;margin-top:2px;
-  -webkit-text-fill-color:#ff5f9e;color:#ff5f9e;
-  animation:beat2 1.15s ease-in-out infinite}
- @keyframes beat2{0%,100%{transform:scale(1)}18%{transform:scale(1.25)}36%{transform:scale(1.06)}}
- @keyframes photoIn{to{opacity:1}}
- .txt{position:absolute;left:6%;width:88%;text-align:center;z-index:4;opacity:0;pointer-events:none;
-  text-shadow:0 3px 24px rgba(0,0,0,.8),0 0 34px rgba(255,110,180,.4)}
- #dear{top:7.5%;font-style:italic;font-size:clamp(19px,5vw,30px);color:#ffd9e8;animation:fadeUp 1.6s ease .7s forwards}
- #sorry{top:58.5%;font-size:clamp(44px,12.5vw,84px);font-weight:700;letter-spacing:.5px;line-height:1.04;
-  background:linear-gradient(100deg,#fff 18%,#ffb7d5 42%,#ffd98a 58%,#fff 82%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 4px 22px rgba(255,70,150,.45));
-  animation:fadeUp 1.8s ease 3.8s forwards}
- #sorry small{display:block;font-size:.46em;font-style:italic;font-weight:500;margin-top:6px}
- #lines{top:74.5%;min-height:3.2em;transition:opacity .9s;font-size:clamp(16px,4.4vw,25px);line-height:1.55;color:#ffeef5;
-  animation:fadeUp 1.8s ease 5.4s forwards}
- #lines i{color:#ffd98a}
- @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
- #btns{position:absolute;left:0;bottom:5.2%;width:100%;z-index:6;display:flex;gap:14px;
-  justify-content:center;align-items:center;opacity:0;animation:fadeUp 1.6s ease 7s forwards}
- button{font-family:Georgia,serif;cursor:pointer;border-radius:999px;transition:transform .25s}
- #forgive{border:1px solid rgba(255,215,150,.9);color:#fff;font-size:clamp(18px,5vw,25px);
-  padding:15px 34px;background:linear-gradient(120deg,#ff2e88,#ff6aa9 55%,#ffb347);
-  box-shadow:0 12px 38px rgba(255,46,136,.55),inset 0 1px 0 rgba(255,255,255,.65)}
- #forgive:active{transform:scale(.96)}
- #angry{border:1px solid rgba(255,255,255,.35);color:#f6dbe8;background:rgba(30,8,28,.72);
-  font-size:15px;padding:12px 20px}
- #thanks{top:70%;font-size:clamp(28px,8vw,52px);font-style:italic;color:#fff;
-  text-shadow:0 0 34px rgba(255,80,160,.8)}
- #credit{position:absolute;right:12px;bottom:10px;z-index:5;font-size:12px;color:#f3dcea;opacity:.55;
-  font-family:system-ui,sans-serif}
-</style></head><body>
-<div id="stage">
- <canvas id="cv"></canvas>
- <div id="kittyName">kitty<span>♥</span></div>
- <div class="txt" id="dear">my dearest kitty…</div>
- <div class="txt" id="sorry">I'm Sorry<small>please forgive me, kitty ♥</small></div>
- <div class="txt" id="lines">I know I hurt you… and it breaks my heart.</div>
- <div class="txt" id="thanks"></div>
- <div id="btns">
-  <button id="forgive">Forgive me ♥</button>
-  <button id="angry">Still angry</button>
- </div>
- <div id="vig"></div>
- <div id="credit">for kitty ♥ · from Shihab</div>
-</div>
+:root{--ink:#14040f;--wine:#4a0d2c;--rose:#e8688a;--cream:#fbeee6;--gold:#e9c27d;color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 20%,var(--wine),var(--ink) 72%) fixed,var(--ink);color:var(--cream);font:500 1.25rem/1.7 'Cormorant Garamond',Georgia,serif;text-align:center;overflow-x:hidden}
+main{position:relative;z-index:2;max-width:430px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+.stage{position:relative;width:min(84vw,340px);margin:auto}
+.stage::before{content:"";position:absolute;inset:2% 6% 24%;border-radius:50%;background:radial-gradient(circle,rgba(232,104,138,.35),transparent 68%);animation:breathe 5s ease-in-out infinite}
+canvas{position:relative;display:block;width:100%;aspect-ratio:36/46;animation:sway 7s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{50%{transform:rotate(2.5deg)}}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.65}}
+h1{font:400 clamp(2.8rem,13vw,3.8rem)/1.3 'Great Vibes',cursive;background:linear-gradient(100deg,#b8873f,#fff1c9 45%,#b8873f 70%,#f6d999);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s linear infinite;padding:0 6px}
+@keyframes foil{to{background-position:-250% 0}}
+.card{margin-top:8px;padding:30px 22px;border:1px solid var(--gold);outline:1px solid rgba(233,194,125,.4);outline-offset:6px;border-radius:180px 180px 18px 18px;background:rgba(255,255,255,.05)}
+.card h1{margin-top:22px}
+p{margin-top:16px}
+.line{opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s}
+.show{opacity:1;transform:none}
+.sign{font:400 2.4rem 'Great Vibes',cursive;color:var(--gold)}
+button{font:italic 500 1.2rem 'Cormorant Garamond',Georgia,serif;border:1px solid var(--gold);border-radius:40px;padding:12px 30px;margin:14px 5px 0;background:transparent;color:var(--cream);touch-action:manipulation}
+button.main{background:linear-gradient(120deg,#f8e0a8,#c99549);color:var(--ink);box-shadow:0 8px 30px rgba(233,194,125,.35)}
+button:active{transform:scale(.96)}
+#letter,#reply{display:none}
+.fx{position:fixed;pointer-events:none;z-index:1;top:-30px;animation:fall linear infinite}
+.petal{width:14px;height:19px;border-radius:80% 0 80% 50%;background:linear-gradient(135deg,#ff9fb6,#a30f45)}
+.dust{width:4px;height:4px;border-radius:50%;background:#ffe7b0;box-shadow:0 0 10px 3px rgba(255,215,140,.6)}
+@keyframes fall{to{transform:translate3d(var(--x),112vh,0) rotate(540deg)}}
+.spark{position:fixed;z-index:3;pointer-events:none;color:var(--gold);animation:pop .9s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){canvas,h1,.stage::before{animation:none}.fx,.spark{display:none}}
+.fly{position:fixed;left:0;top:0;width:var(--s);height:var(--s);z-index:3;pointer-events:none;will-change:transform}
+.fly svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px var(--c))}
+.wing{fill:var(--c);stroke:#fff1c9;stroke-width:1.5;transform-origin:50px 50px;animation:flap .32s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.18)}}
+.shoot{position:fixed;width:90px;height:1.5px;right:-100px;background:linear-gradient(90deg,#fff1c9,transparent);transform:rotate(-30deg);animation:shoot 7s ease-in infinite;pointer-events:none}
+@keyframes shoot{0%{translate:0 0;opacity:1}18%,100%{translate:-120vw 70vw;opacity:0}}
+.stage{animation:arrive 2s ease-out both}
+@keyframes arrive{from{opacity:0;transform:translateY(40px) scale(.7)}}
+.heart{position:fixed;bottom:-40px;z-index:3;pointer-events:none;color:var(--rose);animation:rise 4s ease-in forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fly,.shoot,.heart{display:none}.stage{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="stage"><canvas id="c" role="img" aria-label="A blooming rose"></canvas></div>
+  <div id="start">
+    <h1>For You</h1>
+    <p>There is something my heart needs to say.</p>
+    <button class="main" id="open">Open my rose</button>
+  </div>
+  <div id="letter" class="card">
+    <h1 class="line">I am so sorry</h1>
+    <p class="line">I said things that hurt you. That was my fault, and there is no excuse for it.</p>
+    <p class="line">You deserve gentleness from me, even when I am upset.</p>
+    <p class="line">I want to hear how it made you feel, and listen without defending myself.</p>
+    <p class="line">I will work on my words, and show you through what I do.</p>
+    <p class="line">Take all the time you need.<br><span class="sign">Shihab</span></p>
+    <div class="line">
+      <button class="main" data-r="Thank you. I will take good care of this chance.">We can talk</button>
+      <button data-r="Of course. Take your time. No pressure at all.">I need time</button>
+    </div>
+    <p id="reply" aria-live="polite"></p>
+  </div>
+</main>
 <script>
-'use strict';
-/* A super-premium sorry, in code: rose petals fall, gold dust drifts,
-   a thousand flowers swirl together into a heart around her photo. */
-const cv=document.getElementById('cv'),x=cv.getContext('2d');
-let W=0,H=0,DPR=1;
-function resize(){DPR=Math.min(devicePixelRatio||1,2);
- W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);}
-addEventListener('resize',resize);resize();
-const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-const smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
-let seed=14022026;
-const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);
- t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-// ---- flower sprite (realistic layered petals, tinted per particle) ----
-function flowerSprite(rgb){
- const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
- for(let layer=0;layer<2;layer++){
-  const n=layer?6:9,len=layer?38:56,wid=layer?17:15;
-  for(let k=0;k<n;k++){
-   g.save();g.translate(64,64);g.rotate(k/n*Math.PI*2+layer*.35);
-   const gr=g.createLinearGradient(0,0,0,-len);
-   gr.addColorStop(0,`rgba(${rgb[0]*.45|0},${rgb[1]*.45|0},${rgb[2]*.5|0},1)`);
-   gr.addColorStop(.55,`rgba(${rgb[0]},${rgb[1]},${rgb[2]},1)`);
-   gr.addColorStop(1,'rgba(255,244,248,1)');
-   g.fillStyle=gr;g.beginPath();g.moveTo(0,0);
-   g.bezierCurveTo(wid,-len*.2,wid*.9,-len*.72,0,-len);
-   g.bezierCurveTo(-wid*.9,-len*.72,-wid,-len*.2,0,0);g.fill();
-   g.strokeStyle='rgba(80,20,60,.25)';g.lineWidth=1.4;
-   g.beginPath();g.moveTo(0,-3);g.quadraticCurveTo(2,-len*.55,0,-len*.92);g.stroke();
-   g.restore();}}
- const cg=g.createRadialGradient(60,60,1,64,64,13);
- cg.addColorStop(0,'#fff3b0');cg.addColorStop(.6,'#ffc93c');cg.addColorStop(1,'#e07b1f');
- g.fillStyle=cg;g.beginPath();g.arc(64,64,10,0,Math.PI*2);g.fill();
- return c;
+const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
+c.width=360*dpr;c.height=460*dpr;g.scale(dpr,dpr);
+function leaf(x,y,a,s){
+  g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);
+  const f=g.createLinearGradient(0,0,90,0);f.addColorStop(0,'#123d2a');f.addColorStop(1,'#4f8a5b');
+  g.fillStyle=f;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(40,-38,90,0);g.quadraticCurveTo(40,38,0,0);g.fill();
+  g.strokeStyle='rgba(233,194,125,.6)';g.lineWidth=1;g.beginPath();g.moveTo(0,0);g.lineTo(82,0);g.stroke();g.restore();
 }
-const SPRITES=[[255,77,141],[255,46,110],[255,150,190],[255,255,255],[255,183,71],[199,92,255]]
- .map(flowerSprite);
-// ---- heart of flowers ----
-const heartPt=a=>[16*Math.pow(Math.sin(a),3)/16.5,
- -(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16.5];
-const FLOWERS=Array.from({length:1500},(_,i)=>{
- const a=rnd()*Math.PI*2,[hx,hy]=heartPt(a);
- const ring=i<900?1:Math.pow(rnd(),.55)*.94;      // dense outline + soft fill
- return {hx:hx*ring,hy:hy*ring-.06,
-  sx:rnd(),sy:rnd(),delay:rnd()*.55,size:15+rnd()*22,
-  spr:SPRITES[(rnd()*SPRITES.length)|0],ph:rnd()*6.28,spin:(rnd()-.5)*1.6};
-});
-// ---- falling rose petals ----
-const PETALS=Array.from({length:85},()=>({x:rnd(),y:rnd(),s:9+rnd()*17,
- v:.018+rnd()*.035,sw:rnd()*6.28,rot:rnd()*6.28,vr:(rnd()-.5)*1.4,hue:rnd()}));
-function petal(px,py,s,rot,hue,alpha){
- x.save();x.translate(px,py);x.rotate(rot);x.globalAlpha=alpha;
- const g=x.createLinearGradient(0,-s,0,s);
- g.addColorStop(0,hue<.6?'#ff8fb8':'#ffb7d5');
- g.addColorStop(.55,hue<.6?'#ff2e72':'#ff5f9e');
- g.addColorStop(1,'#a30f4a');
- x.fillStyle=g;x.beginPath();x.moveTo(0,-s);
- x.bezierCurveTo(s*.95,-s*.55,s*.8,s*.55,0,s);
- x.bezierCurveTo(-s*.8,s*.55,-s*.95,-s*.55,0,-s);x.fill();
- x.strokeStyle='rgba(120,10,60,.35)';x.lineWidth=1.2;
- x.beginPath();x.moveTo(0,-s*.9);x.quadraticCurveTo(s*.12,0,0,s*.9);x.stroke();
- x.restore();
+function petal(a,r,w,l){
+  g.save();g.rotate(a);
+  const f=g.createRadialGradient(0,0,4,0,0,r);
+  f.addColorStop(0,'#3d0218');f.addColorStop(.75,`hsl(343,75%,${l}%)`);f.addColorStop(1,`hsl(348,90%,${l+14}%)`);
+  g.fillStyle=f;g.shadowColor='rgba(20,0,10,.6)';g.shadowBlur=14;
+  g.beginPath();g.moveTo(0,0);
+  g.bezierCurveTo(-w,-r*.2,-w*1.05,-r*.95,-w*.3,-r);
+  g.quadraticCurveTo(0,-r*.88,w*.3,-r);
+  g.bezierCurveTo(w*1.05,-r*.95,w,-r*.2,0,0);
+  g.fill();g.shadowBlur=0;g.strokeStyle='rgba(255,214,200,.28)';g.lineWidth=1;g.stroke();g.restore();
 }
-// ---- gold dust ----
-const DUST=Array.from({length:170},()=>({x:rnd(),y:rnd(),r:.8+rnd()*2.4,ph:rnd()*6.28,v:.006+rnd()*.014}));
-let forgiven=false,burst=[];
 function draw(t){
- x.clearRect(0,0,W,H);
- const cx=W/2,cy=H*.355,scale=Math.min(W,H)*.52*(1+.018*Math.sin(t*2.2));
- // gold dust
- for(const d of DUST){
-  const yy=((d.y-t*d.v)%1+1)%1;
-  x.globalAlpha=.25+.65*Math.abs(Math.sin(t*1.7+d.ph));
-  x.fillStyle='#ffd98a';x.shadowColor='#ffcf7a';x.shadowBlur=9;
-  x.beginPath();x.arc(d.x*W+Math.sin(t+d.ph)*14,yy*H,d.r,0,Math.PI*2);x.fill();}
- x.shadowBlur=0;x.globalAlpha=1;
- // heart glow
- const form=smooth((t-1)/3.4);
- const hg=x.createRadialGradient(cx,cy,10,cx,cy,scale*1.25);
- hg.addColorStop(0,`rgba(255,80,160,${.34*form})`);hg.addColorStop(1,'rgba(255,80,160,0)');
- x.fillStyle=hg;x.beginPath();x.arc(cx,cy,scale*1.25,0,Math.PI*2);x.fill();
- // glowing heart core + gold outline + halo rings
- const heartPath=sc=>{x.beginPath();
-  for(let i=0;i<=90;i++){const a=i/90*Math.PI*2,[hx,hy]=heartPt(a);
-   const px=cx+hx*sc,py=cy+(hy-.06)*sc;i?x.lineTo(px,py):x.moveTo(px,py);}
-  x.closePath();};
- if(form>0.25){
-  const core=x.createRadialGradient(cx,cy-scale*.18,10,cx,cy,scale*1.05);
-  core.addColorStop(0,`rgba(255,120,180,${.5*form})`);
-  core.addColorStop(.55,`rgba(214,32,104,${.38*form})`);
-  core.addColorStop(1,'rgba(90,8,60,0)');
-  heartPath(scale*.99);x.fillStyle=core;x.fill();
-  heartPath(scale*1.0);
-  x.strokeStyle=`rgba(255,205,130,${.75*form})`;x.lineWidth=2.4;
-  x.shadowColor='#ffb347';x.shadowBlur=18;x.stroke();x.shadowBlur=0;
-  for(let rI=0;rI<3;rI++){
-   const rr=scale*(1.12+rI*.13)+Math.sin(t*1.6-rI)*5;
-   x.globalAlpha=.16*form*(1-rI*.28);
-   x.strokeStyle=rI?'#ff8fb8':'#ffd98a';x.lineWidth=1.6;
-   x.beginPath();x.ellipse(cx,cy,rr,rr*.94,0,0,Math.PI*2);x.stroke();}
-  x.globalAlpha=1;
-  // the crack in my heart - it turns to gold when she forgives me
-  x.beginPath();
-  const crack=[[0,-.52],[.05,-.34],[-.045,-.18],[.06,-.02],[-.03,.16],[.035,.34],[0,.5]];
-  crack.forEach(([dx,dy],i)=>{const px=cx+dx*scale,py=cy+dy*scale;
-   i?x.lineTo(px,py):x.moveTo(px,py);});
-  x.strokeStyle=forgiven?'rgba(255,215,140,.95)':'rgba(20,2,18,.72)';
-  x.lineWidth=forgiven?3.4:2.6;
-  x.shadowColor=forgiven?'#ffd98a':'transparent';x.shadowBlur=forgiven?16:0;
-  x.stroke();x.shadowBlur=0;
- }
- // flowers swirl into the heart
- for(const f of FLOWERS){
-  const w=smooth((form-f.delay)/(1-f.delay||1));
-  const ang=(1-w)*2.4+f.ph*.12;
-  const tx=cx+f.hx*scale,ty=cy+f.hy*scale;
-  const px=f.sx*W+(tx-f.sx*W)*w+Math.sin(ang+t)*26*(1-w);
-  const py=f.sy*H+(ty-f.sy*H)*w+Math.cos(ang*1.3)*20*(1-w)+Math.sin(t*1.6+f.ph)*3*w;
-  const s=f.size*(0.35+0.65*w)*(forgiven?1.14:1);
-  x.save();x.translate(px,py);x.rotate(f.spin*t*.25+f.ph);
-  x.globalAlpha=.15+.85*w;
-  x.shadowColor='rgba(255,90,170,.75)';x.shadowBlur=w>.9?13:0;
-  x.drawImage(f.spr,-s,-s,s*2,s*2);x.restore();}
- x.globalAlpha=1;x.shadowBlur=0;
- // crack on top of the flowers: dark before forgiveness, gold after
- if(form>0.6){
-  x.beginPath();
-  [[0,-.5],[.05,-.33],[-.045,-.17],[.06,-.01],[-.03,.17],[.035,.35],[0,.5]]
-   .forEach(([dx,dy],i)=>{const px=cx+dx*scale,py=cy+dy*scale;
-    i?x.lineTo(px,py):x.moveTo(px,py);});
-  x.strokeStyle=forgiven?'rgba(255,222,150,.98)':'rgba(26,2,22,.8)';
-  x.lineWidth=forgiven?4:3.2;x.lineJoin='round';
-  x.shadowColor=forgiven?'#ffd98a':'rgba(0,0,0,.6)';x.shadowBlur=forgiven?18:6;
-  x.stroke();x.shadowBlur=0;
- }
- // falling petals
- for(const p of PETALS){
-  const yy=((p.y+t*p.v)%1+1)%1;
-  petal(p.x*W+Math.sin(t*.9+p.sw)*34,yy*H,p.s,p.rot+t*p.vr,p.hue,.88);}
- // forgiveness burst
- burst=burst.filter(b=>t-b.t0<2.6);
- for(const b of burst){
-  const age=t-b.t0;
-  petal(b.x+b.vx*age,b.y+b.vy*age+150*age*age,b.s,b.rot+age*3,b.hue,clamp(1-age/2.6));}
+  g.clearRect(0,0,360,460);
+  g.strokeStyle='#2f6141';g.lineWidth=8;g.lineCap='round';
+  g.beginPath();g.moveTo(180,190);g.quadraticCurveTo(205,320,170,450);g.stroke();
+  leaf(190,335,-.5,1);leaf(185,375,3.5,.9);
+  g.save();g.translate(180,165);
+  [[7,150,86,48],[7,126,78,44],[6,104,70,40],[5,82,60,36],[5,60,46,32],[4,40,34,29],[3,23,22,27]].forEach(([n,r,w,l],i)=>{
+    const k=Math.max(0,Math.min(1,t*1.8-i*.11)),e=1-(1-k)**3;
+    for(let j=0;j<n;j++)petal(j*2*Math.PI/n+i*.75+(1-e)*1.5,r*(.34+.66*e),w*(.42+.58*e),l);
+  });
+  g.restore();
 }
-let start=performance.now(),playing=true;
-function loop(now){draw((now-start)/1000);if(playing)requestAnimationFrame(loop);}
-requestAnimationFrame(loop);
-window.__render=t=>{playing=false;draw(t);};
-window.__ready=true;
-const EMOTIONS=[
- 'I know I hurt you… and it breaks my heart.',
- 'Your tears are the last thing I ever wanted.',
- 'I never meant to hurt you, my love.',
- 'Your smile is my favourite place in this world.',
- 'You are my peace, my home, my heart.',
- 'Please give me one more chance, kitty…'];
-let emoI=0;
-setInterval(()=>{
- if(forgiven)return;
- const el=document.getElementById('lines');
- el.style.animation='none';el.style.opacity=0;
- setTimeout(()=>{if(forgiven)return;emoI=(emoI+1)%EMOTIONS.length;
-  el.textContent=EMOTIONS[emoI];el.style.opacity=1;},950);
-},5200);
-// ---- interaction ----
-const thanks=document.getElementById('thanks'),lines=document.getElementById('lines');
-document.getElementById('forgive').onclick=e=>{
- forgiven=true;
- const t=(performance.now()-start)/1000;
- for(let i=0;i<130;i++){const a=Math.random()*Math.PI*2,v=120+Math.random()*340;
-  burst.push({x:W/2,y:H*.4,vx:Math.cos(a)*v,vy:Math.sin(a)*v-170,
-   s:10+Math.random()*17,rot:Math.random()*6.28,hue:Math.random(),t0:t});}
- lines.style.animation='none';lines.style.transition='opacity .7s';lines.style.opacity=0;
- thanks.textContent='Thank you, my love ♥';
- thanks.style.transition='opacity 1.4s ease .5s';thanks.style.opacity=1;
- document.getElementById('sorry').innerHTML='I Love You<small>forever &amp; always, kitty ♥</small>';
- e.target.textContent='Forgiven ♥';
- document.getElementById('angry').style.display='none';
-};
-const angry=document.getElementById('angry');
-let dodges=0;
-const dodge=()=>{
- dodges++;
- const msgs=['Still angry','Really? 🥺','Please…','kitty please ♥','Okay, I give up'];
- angry.textContent=msgs[Math.min(dodges,msgs.length-1)];
- if(dodges>=msgs.length-1){angry.onclick=()=>document.getElementById('forgive').click();return;}
- angry.style.position='fixed';angry.style.zIndex=9;
- angry.style.left=(8+Math.random()*62)+'vw';
- angry.style.top=(12+Math.random()*62)+'vh';
- document.getElementById('forgive').style.transform=`scale(${1+dodges*.13})`;
-};
-angry.addEventListener('pointerenter',dodge);
-angry.addEventListener('click',dodge);
-</script></body></html>
+draw(.22);
+function add(cls,dur){
+  const d=document.createElement('div');d.className='fx '+cls;
+  d.style.cssText=`left:${Math.random()*100}vw;--x:${Math.random()*160-80}px;animation-duration:${dur+Math.random()*6}s;animation-delay:${-Math.random()*dur}s`;
+  if(cls==='petal')d.style.animationDelay=Math.random()*6+'s';
+  document.body.appendChild(d);
+}
+for(let i=0;i<14;i++)add('dust',12);
+addEventListener('pointerdown',e=>{
+  for(let i=0;i<6;i++){
+    const s=document.createElement('span');s.className='spark';s.textContent='✦';
+    s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--x:${Math.random()*100-50}px;--y:${Math.random()*100-60}px`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),900);
+  }
+});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function butterfly(color,size,i){
+  const d=document.createElement('div');d.className='fly';
+  d.style.cssText=`--c:${color};--s:${size}px`;
+  const w='M50 50C35 8 4 8 8 35C10 52 30 55 50 50C22 55 14 78 30 86C42 90 49 70 50 50Z';
+  d.innerHTML=`<svg viewBox="0 0 100 100"><path class="wing" d="${w}"/><g transform="translate(100) scale(-1 1)"><path class="wing" d="${w}"/></g><path d="M50 32V72M50 34L41 20M50 34L59 20" stroke="#fff1c9" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+  document.body.appendChild(d);
+  let x=Math.random()*innerWidth,y=innerHeight*Math.random();
+  (function move(){
+    const nx=Math.random()*(innerWidth-size),ny=Math.random()*(innerHeight-size),tilt=Math.atan2(nx-x,y-ny)*25;
+    d.animate([{transform:`translate(${x}px,${y}px) rotate(${tilt}deg)`},{transform:`translate(${nx}px,${ny}px) rotate(${tilt}deg)`}],{duration:3500+Math.random()*3000,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{x=nx;y=ny;move()};
+  })();
+}
+if(!calm){['#e8688a','#e9c27d','#b98cf0'].forEach((c,i)=>butterfly(c,34+i*5,i));
+  for(let i=0;i<2;i++){const d=document.createElement('div');d.className='shoot';d.style.cssText=`top:${8+i*30}vh;animation-delay:${i*3.5+1}s`;document.body.appendChild(d);}}
+function hearts(){
+  for(let i=0;i<24;i++){
+    const h=document.createElement('span');h.className='heart';h.textContent='♥';
+    h.style.cssText=`left:${Math.random()*95}vw;font-size:${14+Math.random()*22}px;animation-delay:${Math.random()*1.5}s`;
+    document.body.appendChild(h);setTimeout(()=>h.remove(),6000);
+  }
+}
+let opened=false;
+function open(){
+  if(opened)return;opened=true;
+  let t0;
+  requestAnimationFrame(function step(now){
+    t0??=now;const p=Math.min(1,(now-t0)/3200);
+    draw(.22+.78*p);if(p<1)requestAnimationFrame(step);
+  });
+  $('start').style.display='none';$('letter').style.display='block';
+  document.querySelectorAll('.line').forEach((el,i)=>setTimeout(()=>el.classList.add('show'),700+i*1300));
+  for(let i=0;i<18;i++)add('petal',7);
+  if(!calm){butterfly('#ff9fb6',30);butterfly('#8fd3e8',38);}
+}
+$('open').onclick=c.onclick=open;
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('main'))hearts();
+  $('reply').textContent=b.dataset.r;$('reply').style.display='block';
+  $('reply').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
