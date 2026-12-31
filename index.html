@@ -1,134 +1,179 @@
-<!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Muse Chat — By RaYHaN</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For you, 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b0f17;color:#e8edf7;height:100dvh;display:flex}
-#side{width:270px;background:#0e1422;border-right:1px solid #1e2a44;padding:16px;display:flex;flex-direction:column;gap:12px}
-#side h1{font-size:19px;margin:2px 0}#side h1 span{color:#38bdf8}
-button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:#16223a;color:#e8edf7;font-weight:600}
-button:hover{background:#1d2d4d}.primary{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff}
-#chats{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
-.chat-item{text-align:left;background:transparent;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat-item.active{background:#1b2a47}
-label{font-size:12px;color:#93a4c3}input,select,textarea{background:#0b1220;border:1px solid #26365a;color:#e8edf7;border-radius:10px;padding:10px;width:100%}
-#main{flex:1;display:flex;flex-direction:column;min-width:0}
-#top{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid #1e2a44;flex-wrap:wrap}
-#top select{width:auto}.seg{display:flex;background:#101a2e;border-radius:12px;padding:3px}
-.seg button{background:transparent;padding:7px 14px}.seg button.on{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff}
-#msgs{flex:1;overflow:auto;padding:22px}
-.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.msg{line-height:1.65;white-space:pre-wrap;word-break:break-word}
-.msg.user{align-self:flex-end;background:#1c2c4e;padding:11px 16px;border-radius:18px 18px 4px 18px;max-width:80%}
-.msg.ai{align-self:flex-start;max-width:100%}
-.msg img{max-width:min(520px,100%);border-radius:14px;display:block}
-pre{background:#070b13;border:1px solid #22345c;border-radius:12px;padding:14px;overflow:auto;position:relative}
-code{font-family:Consolas,monospace;font-size:13.5px}
-.copy{position:absolute;top:6px;right:6px;padding:4px 10px;font-size:12px}
-#composer{padding:14px 16px;border-top:1px solid #1e2a44}
-#box{max-width:820px;margin:0 auto;display:flex;gap:10px;align-items:flex-end}
-#input{flex:1;resize:none;min-height:48px;max-height:160px;border-radius:16px}
-#send{height:48px;padding:0 22px;border-radius:16px}
-#hint{max-width:820px;margin:8px auto 0;font-size:12px;color:#7d8fb3;text-align:center}
-@media(max-width:760px){#side{display:none}#side.open{display:flex;position:fixed;inset:0 auto 0 0;z-index:9}}
+html,body{margin:0;height:100%;overflow:hidden;color:#fff1f4;font-family:'Cormorant Garamond',Georgia,serif}
+body{background:#12071f;transition:background-color 1.6s}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(9vh + env(safe-area-inset-top)) 28px calc(5vh + env(safe-area-inset-bottom));box-sizing:border-box;text-align:center;transition:opacity .7s}
+h1{font:400 2.5rem/1.35 'Galada',cursive;margin:0 0 14px;color:#ffc4d6;text-shadow:0 0 22px #ff4f8b99}
+p{font-weight:300;font-size:1.13rem;line-height:1.85;max-width:30ch;margin:0;white-space:pre-line;text-shadow:0 1px 8px #000}
+img{max-width:45%;max-height:18vh;margin-top:14px;border-radius:18px}
+button{margin-top:auto;font:500 1.05rem 'Cormorant Garamond',Georgia,serif;color:#3a0b21;background:#ffd3e1;border:0;border-radius:40px;padding:13px 34px;box-shadow:0 0 30px #ff6b9d88;cursor:pointer}
+button:active{transform:scale(.96)}
+main::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 90% 45% at 50% 25%,#0009,transparent 75%),radial-gradient(ellipse at center,transparent 50%,#000a)}
+main::after{content:"";position:fixed;inset:14px;border:1px solid #f3d29b55;border-radius:28px;pointer-events:none;box-shadow:inset 0 0 0 5px #0000,inset 0 0 0 6px #f3d29b22}
+h1{font:400 3.1rem/1.2 'Great Vibes',cursive;background:linear-gradient(100deg,#f7d9a4,#fff6ea 35%,#ff9fc0 60%,#f7d9a4);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 14px #ff5f9566);padding:0 8px;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+p{font-style:italic;font-weight:500;font-size:1.3rem;line-height:1.7;color:#fff4ee}
+p span{display:block;opacity:0;animation:rise 1.4s ease forwards}
+@keyframes rise{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+button{font-size:1.2rem;letter-spacing:.03em;background:linear-gradient(135deg,#fbe3b4,#f4b6c4 55%,#e9c27d);box-shadow:0 0 0 1px #fff8 inset,0 8px 34px #ff6b9d66}
+@media(prefers-reduced-motion:reduce){h1{animation:none}p span{animation:none;opacity:1}}
+
+main{background:radial-gradient(ellipse 85% 42% at 50% 22%,#ffffff10,transparent 70%)}
+h1{letter-spacing:.01em}
+p{text-shadow:0 2px 18px #000c,0 0 34px #ff8fb455}
+button{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+button:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 0 1px #fff9 inset,0 14px 44px #ff6b9d88}
+button::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffffaa 50%,transparent 70%);transform:translateX(-120%);animation:btnshine 3.2s ease-in-out infinite}
+@keyframes btnshine{55%,100%{transform:translateX(120%)}}
+main::after{border-color:#f3d29b77;box-shadow:inset 0 0 0 6px #f3d29b18,0 0 60px #ff8fb422 inset}
 </style></head><body>
-<aside id="side">
-<h1>✦ Muse <span>Chat</span></h1>
-<button class="primary" id="new">+ New Chat</button>
-<div id="chats"></div>
-<label>Muse API Key (শুধু তোমার browser-এ save থাকে)</label>
-<input id="key" type="password" placeholder="MODEL_API_KEY paste করো">
-<button id="saveKey">Key Save করো</button>
-<button id="clearKey">Key মুছে ফেলো</button>
-<label>API Server URL (Cloudflare Worker দিলে phone থেকেই চলবে)</label>
-<input id="apiBase" placeholder="https://muse-proxy.xxx.workers.dev">
-<button id="saveApi">Server URL Save করো</button>
-<div style="font-size:12px;color:#7d8fb3">Key পাবে dev.meta.ai থেকে। Key কাউকে পাঠিও না।</div>
-</aside>
-<div id="main">
-<div id="top">
-<button id="menu">☰</button>
-<div class="seg" id="modes">
-<button data-m="chat" class="on">💬 Chat</button><button data-m="code">💻 Coding</button><button data-m="image">🎨 Image</button>
-</div>
-<select id="model"><option value="muse-spark-1.3">Muse Spark 1.3 (fast)</option><option value="muse-wonder-1.0">Muse Wonder 1.0 (coding)</option></select>
-<span id="usage" style="font-size:12px;color:#93a4c3"></span>
-</div>
-<div id="msgs"><div class="wrap" id="wrap"></div></div>
-<div id="composer"><div id="box">
-<button id="attach" title="ছবি attach">📎</button><input type="file" id="file" accept="image/*" hidden>
-<textarea id="input" placeholder="Message লেখো… (Enter = send, Shift+Enter = new line)"></textarea>
-<button id="send" class="primary">Send ➤</button></div>
-<div id="hint">Chat / Coding: muse-spark বা wonder · Image: muse-image-2.0 · প্রতিটা request-এ তোমার API balance থেকে খরচ হবে</div></div>
-</div>
+<canvas id="c"></canvas><canvas id="fw" style="z-index:6;pointer-events:none"></canvas>
+<main id="m"><h1 id="h"></h1><p id="p"></p><img id="g" hidden alt=""><button id="b"></button></main>
 <script>
-const $=id=>document.getElementById(id);
-let mode='chat', attached=null;
-let chats=JSON.parse(localStorage.getItem('museChats')||'[]');
-let cur=chats[0]?.id||null;
-$('key').value=localStorage.getItem('museKey')||''; $('apiBase').value=localStorage.getItem('museApiBase')||''; const API=()=>(localStorage.getItem('museApiBase')||'/api').replace(/\/$/,'');
-function save(){localStorage.setItem('museChats',JSON.stringify(chats.slice(0,30)))}
-function chat(){return chats.find(c=>c.id===cur)}
-function newChat(){const c={id:Date.now(),title:'New chat',msgs:[]};chats.unshift(c);cur=c.id;save();render()}
-function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function md(s){
-  return esc(s).replace(/```(\w*)\n([\s\S]*?)```/g,(m,l,c)=>`<pre><button class="copy" onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText);this.textContent='Copied'">Copy</button><code>${c}</code></pre>`)
-  .replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+/* ===== Edit here ===== */
+const NAME="My Love";  // her name
+const GIF="";          // optional GIF link
+const SCENES=[
+ {bg:'#12071f',fx:'heart',h:`${NAME}`,p:`I made a little something,\nonly for you.\nTurn your sound on.`,b:'Open your gift'},
+ {bg:'#070d22',fx:'petal',h:`I'm so sorry`,p:`Something I said or did hurt you.\nNo excuses. That is on me.\nI never want to be the reason\nyour smile fades.`,b:'Keep reading'},
+ {bg:'#24081a',fx:'flower',h:'I love you, deeply',p:`Your laugh, your little moods,\nyour long stories,\nevery bit of you\nfeels like home to me.`,b:'And then?'},
+ {bg:'#0c1b2a',fx:'fly',h:'A new beginning',p:`In 2027, I will listen better.\nI will choose kindness over anger.\nIf you're willing,\ncan we start again?`,b:'Light up the sky'},
+ {bg:'#03030d',fx:'fire',h:'Happy New Year 2027',p:`Take all the time you need, ${NAME}.\nI'll be right here.`,b:'Watch again'}];
+/* ===================== */
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),fc=$('fw'),fx2=fc.getContext('2d'),R=Math.random,TAU=Math.PI*2;
+let W,H,i=0,fx,items=[],sparks=[],rockets=[],t0=0,next=0,type,AC,last=0;
+function size(){const d=Math.min(devicePixelRatio||1,2.5);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);fc.width=W*d;fc.height=H*d;fx2.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+
+function sprite(s,draw){const e=document.createElement('canvas');e.width=e.height=s;const g=e.getContext('2d');g.translate(s/2,s/2);draw(g);return e}
+const PETAL=sprite(32,g=>{g.fillStyle='#ff7fa6';g.beginPath();g.moveTo(-13,0);g.quadraticCurveTo(0,-13,13,0);g.quadraticCurveTo(0,10,-13,0);g.fill()});
+const glows={};const glow=h=>glows[h]||(glows[h]=sprite(32,g=>{const q=g.createRadialGradient(0,0,0,0,0,16);q.addColorStop(0,'#fff');q.addColorStop(.25,`hsl(${h} 100% 68%)`);q.addColorStop(1,`hsl(${h} 100% 50% / 0)`);g.fillStyle=q;g.fillRect(-16,-16,32,32)}));
+
+function fwSound(type){if(!AC)return;const n0=AC.currentTime,g=AC.createGain();g.connect(AC.destination);
+if(type=='whistle'){const o=AC.createOscillator();o.frequency.setValueAtTime(500,n0);o.frequency.exponentialRampToValueAtTime(1500,n0+.9);g.gain.setValueAtTime(.025,n0);g.gain.exponentialRampToValueAtTime(.001,n0+.9);o.connect(g);o.start();o.stop(n0+.9);return}
+const d=type=='boom'?1.3:.9,b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),a=b.getChannelData(0);
+for(let i=0;i<a.length;i++){const k=1-i/a.length;a[i]=type=='boom'?(R()*2-1)*k**4:(R()<.004?(R()*2-1):0)*k}
+const s=AC.createBufferSource(),f=AC.createBiquadFilter();s.buffer=b;f.type=type=='boom'?'lowpass':'highpass';f.frequency.value=type=='boom'?420:1800;g.gain.value=type=='boom'?.7:.35;s.connect(f);f.connect(g);s.start()}
+function chime(){if(!AC)return;[523,659,784,988].forEach((f,k)=>{const o=AC.createOscillator(),v=AC.createGain(),t=AC.currentTime+k*.16;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.07,t+.03);v.gain.exponentialRampToValueAtTime(.001,t+2);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+2)})}
+
+function bloom(a,b,layers,n,wide,core){return sprite(384,g=>{for(let l=0;l<layers;l++){const r=176-l*(140/layers),m=n-(l>>1);for(let k=0;k<m;k++){g.save();g.rotate(k*TAU/m+l*.47+R()*.14);
+ const q=g.createLinearGradient(0,0,r,0);q.addColorStop(0,a);q.addColorStop(.6,b);q.addColorStop(1,'#fff3f6');g.fillStyle=q;g.shadowColor='#0008';g.shadowBlur=8;
+ const w=r*wide;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(r*.35,-w,r*1.02,-w*.85,r*.94,-w*.12);g.quadraticCurveTo(r*.86,0,r*.96,w*.14);g.bezierCurveTo(r*1.02,w*.85,r*.35,w,0,0);g.fill();
+ g.shadowBlur=0;g.strokeStyle='#ffffff55';g.lineWidth=.7;g.stroke();for(const v of[-.2,0,.2]){g.beginPath();g.moveTo(6,0);g.quadraticCurveTo(r*.45,v*w,r*.75,v*w*2);g.stroke()}g.restore()}}
+ if(core)for(let k=0;k<60;k++){const d=Math.sqrt(k/60)*36,t=k*2.4;g.fillStyle=k%3?'#ffcf4d':'#fff2b0';g.beginPath();g.arc(Math.cos(t)*d,Math.sin(t)*d,4.8,0,TAU);g.fill()}})}
+const ROSES=[bloom('#4d0420','#e02463',6,8,.55),bloom('#b8406f','#ffb3cc',5,10,.4),bloom('#5a1f86','#c993ff',3,12,.28,1),bloom('#d99a3d','#fff4e6',2,16,.17,1),bloom('#a3122f','#ff6b6b',6,7,.6),bloom('#2b49a8','#9cc2ff',3,9,.45,1)];
+const WINGS=[190,320,42,268].map(h=>sprite(128,g=>{const q=g.createRadialGradient(0,0,4,0,0,62);q.addColorStop(0,'#fff');q.addColorStop(.3,`hsl(${h} 100% 72%)`);q.addColorStop(.85,`hsl(${h+30} 90% 45%)`);q.addColorStop(1,'#1a0830');
+ g.fillStyle=q;g.shadowColor=`hsl(${h} 100% 65%)`;g.shadowBlur=8;g.beginPath();g.moveTo(0,-2);g.bezierCurveTo(14,-52,62,-60,56,-28);g.bezierCurveTo(52,-6,28,0,0,2);g.bezierCurveTo(30,4,48,16,38,38);g.bezierCurveTo(28,56,6,34,0,6);g.fill();
+ g.shadowBlur=0;g.strokeStyle='#fff8';g.lineWidth=.8;for(const[a,b]of[[50,-42],[52,-24],[36,-10],[36,30],[18,38]]){g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(a*.5,b*.8,a,b);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(a,b,1.8,0,TAU);g.fill()}}));
+let bf=[];
+function butterflies(t,dt){for(const b of bf){b.a+=Math.sin(t*.7+b.p)*dt*1.6;b.x+=Math.cos(b.a)*b.v*dt;b.y+=Math.sin(b.a)*b.v*dt*.6;
+ if(b.x<-40)b.x=W+40;if(b.x>W+40)b.x=-40;if(b.y<-40)b.y=H+40;if(b.y>H+40)b.y=-40;
+ const f=.2+.8*Math.abs(Math.cos(t*b.w+b.p));x.save();x.translate(b.x,b.y+Math.sin(t*3+b.p)*8);x.rotate(Math.cos(b.a)*.35);
+ for(const m of[-1,1]){x.save();x.scale(m*f,1);x.drawImage(WINGS[b.c],-b.s,-b.s,b.s*2,b.s*2);x.restore()}
+ x.fillStyle='#2a1233';x.beginPath();x.ellipse(0,0,b.s*.045,b.s*.32,0,0,TAU);x.fill();x.restore()}}
+let smoke=[],flash=0,fh=0;
+const PUFF=sprite(128,g=>{const q=g.createRadialGradient(0,0,0,0,0,64);q.addColorStop(0,'#aab4d844');q.addColorStop(1,'#aab4d800');g.fillStyle=q;g.fillRect(-64,-64,128,128)});
+function whistle(){fwSound('whistle')}
+function launch(){const h=H*(.55+R()*.3),g=H*.55;rockets.push({x:W*(.15+R()*.7),y:H,vx:(R()-.5)*40,vy:-Math.sqrt(2*g*h),g,h:[345,42,205,285,135,15][R()*6|0]});whistle()}
+function burst(r){const kind=R()*5|0,big=Math.min(W,560)*(.6+R()*.3),h2=(r.h+60+R()*80)%360;flash=.22;fh=r.h;
+ const add=(vx,vy,o)=>sparks.length<1100&&sparks.push({x:r.x,y:r.y,vx,vy,l:1,f:.5+R()*.22,h:r.h,g:60,d:.16,w:2,...o});
+ const n=kind==1?100:kind==3?90:170;
+ for(let k=0;k<n;k++){const a=R()*TAU,z=R()*2-1,m=Math.sqrt(1-z*z)*big*(.93+R()*.14);let vx=Math.cos(a)*m,vy=Math.sin(a)*m;
+  if(kind==0)add(vx,vy,{h2});                                          // colour-changing peony
+  else if(kind==1)add(vx*.8,vy*.8,{h:42,f:.28+R()*.1,g:80,d:.1,w:1.4}); // golden willow
+  else if(kind==2)add(vx,vy,{crack:1,f:.65+R()*.3});                   // crackling chrysanthemum
+  else if(kind==3){const t=k/n*TAU;add(16*Math.sin(t)**3*big/19,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*big/19,{f:.45,g:30,w:2.6})}
+  else{add(vx,vy,{});if(k%2)add(vx*.45,vy*.45,{h:h2})}}                 // double shell
+ for(let k=0;k<4;k++)smoke.push({x:r.x+(R()-.5)*80,y:r.y+(R()-.5)*80,l:1,s:90+R()*90});
+ fwSound('boom');if(kind==1||kind==2)setTimeout(()=>fwSound('crackle'),800)}
+function fireworks(t,dt){fx2.globalCompositeOperation='destination-out';fx2.fillStyle=`rgba(0,0,0,${1-Math.pow(.78,dt*60)})`;fx2.fillRect(0,0,W,H);
+ fx2.globalCompositeOperation='source-over';smoke=smoke.filter(s=>{s.l-=dt*.3;s.y-=6*dt;s.s+=14*dt;fx2.globalAlpha=Math.max(0,s.l)*.12;fx2.drawImage(PUFF,s.x-s.s/2,s.y-s.s/2,s.s,s.s);return s.l>0});
+ fx2.globalCompositeOperation='lighter';fx2.globalAlpha=1;fx2.lineCap='round';
+ if(flash>.01){fx2.fillStyle=`hsla(${fh},90%,60%,${flash*.16})`;fx2.fillRect(0,0,W,H);flash*=Math.pow(.02,dt)}
+ if(t>next){launch();if(R()>.65)launch();next=t+.6+R()*.8}
+ rockets=rockets.filter(r=>{const px=r.x,py=r.y;r.vy+=r.g*dt;r.x+=r.vx*dt;r.y+=r.vy*dt;fx2.strokeStyle='#ffd58a';fx2.lineWidth=3;fx2.beginPath();fx2.moveTo(px,py);fx2.lineTo(r.x,r.y);fx2.stroke();fx2.drawImage(glow(42),r.x-11,r.y-11,22,22);if(r.vy<-40)return true;burst(r);return false});
+ sparks=sparks.filter(s=>{const px=s.x,py=s.y,drag=Math.pow(s.d,dt);s.vx*=drag;s.vy=s.vy*drag+s.g*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.l-=s.f*dt;if(s.l<=0)return false;
+  const h=s.h2!=null&&s.l<.5?s.h2:s.h,al=Math.min(1,s.l*2)*(s.l<.35&&R()<.35?.15:1);
+  fx2.globalAlpha=al;fx2.strokeStyle=`hsl(${h} 100% ${s.l>.82?90:66}%)`;fx2.lineWidth=s.w*(.55+s.l)*1.35;fx2.beginPath();fx2.moveTo(px,py);fx2.lineTo(s.x,s.y);fx2.stroke();
+  const z=6+s.l*10;fx2.globalAlpha=al*.7;fx2.drawImage(glow(h),s.x-z/2,s.y-z/2,z,z);
+  if(s.crack&&s.l<.3&&R()<.08){fx2.globalAlpha=1;fx2.drawImage(glow(50),s.x+(R()-.5)*22-8,s.y+(R()-.5)*22-8,16,16)}return true});
+ fx2.globalAlpha=1}
+function intro(t){const cx=W/2,cy=H*.62,r=Math.min(W*.46,H*.27);x.save();x.translate(cx,cy);
+ for(let k=0;k<3;k++){x.save();x.rotate(t*(.12+k*.07)*(k%2?-1:1)+k);x.strokeStyle='#f3d29b';x.globalAlpha=.28;x.lineWidth=1;x.beginPath();x.ellipse(0,0,r*(1+k*.14),r*(.92+k*.1),0,0,TAU);x.stroke();
+  x.globalAlpha=.9;for(let j=0;j<6;j++){const a=j*TAU/6;x.drawImage(glow(42),Math.cos(a)*r*(1+k*.14)-4,Math.sin(a)*r*(.92+k*.1)-4,8,8)}x.restore()}x.restore();
+ const u=t%4;if(u<.9){const sx=W*(.1+.8*u),sy=H*(.06+.2*u),q=x.createLinearGradient(sx-90,sy-30,sx,sy);q.addColorStop(0,'#fff0');q.addColorStop(1,'#fff');x.strokeStyle=q;x.lineWidth=1.6;x.beginPath();x.moveTo(sx-90,sy-30);x.lineTo(sx,sy);x.stroke()}}
+
+// premium gif-style layers: nebula, moon, stars, beating heart, sparkles
+const STARS=Array.from({length:170},()=>({x:Math.random(),y:Math.random()*.75,r:Math.random()*1.6+.4,p:Math.random()*9}));
+function premiumLayer(t){
+ const blobs=[[.22,.18,340,'255,111,181'],[.82,.3,300,'150,120,255'],[.5,.85,380,'255,190,120']];
+ x.globalCompositeOperation='lighter';
+ blobs.forEach((b,i)=>{const bx=W*b[0]+Math.sin(t*.12+i*2)*36,by=H*b[1]+Math.cos(t*.1+i)*26;
+  const g=x.createRadialGradient(bx,by,0,bx,by,b[2]);
+  g.addColorStop(0,`rgba(${b[3]},.13)`);g.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=g;x.beginPath();x.arc(bx,by,b[2],0,TAU);x.fill()});
+ STARS.forEach(s=>{x.globalAlpha=.25+.6*Math.abs(Math.sin(t*1.4+s.p));
+  x.fillStyle='#fff';x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,TAU);x.fill()});
+ x.globalAlpha=1;x.globalCompositeOperation='source-over';
+ // moon with halo (top-right, every scene)
+ const mx=W*.86,my=H*.1;
+ const mg=x.createRadialGradient(mx,my,4,mx,my,110);
+ mg.addColorStop(0,'rgba(255,247,222,.9)');mg.addColorStop(.3,'rgba(255,240,200,.25)');mg.addColorStop(1,'rgba(0,0,0,0)');
+ x.fillStyle=mg;x.beginPath();x.arc(mx,my,110,0,TAU);x.fill();
+ x.fillStyle='#fdf6dd';x.beginPath();x.arc(mx,my,27,0,TAU);x.fill();
+ x.fillStyle='rgba(218,202,168,.5)';
+ x.beginPath();x.arc(mx-8,my-6,6,0,TAU);x.arc(mx+10,my+9,5,0,TAU);x.fill();
+ // beating heart gif (bottom centre, above button)
+ if(fx!=='fire'){const hx=W/2,hy=H*.845;
+  const p=1+Math.sin(t*4.4)*.1+Math.max(0,Math.sin(t*4.4-1))*.06;
+  x.save();x.translate(hx,hy);x.scale(p,p);x.shadowColor='#ff4f9a';x.shadowBlur=34;
+  const g=x.createRadialGradient(-6,-10,3,0,0,40);
+  g.addColorStop(0,'#ffb3d4');g.addColorStop(.55,'#ff5fa8');g.addColorStop(1,'#d81b72');
+  x.fillStyle=g;x.beginPath();x.moveTo(0,26);
+  x.bezierCurveTo(-44,-4,-26,-35,0,-17);x.bezierCurveTo(26,-35,44,-4,0,26);x.fill();
+  x.shadowBlur=0;x.fillStyle='rgba(255,255,255,.8)';
+  x.beginPath();x.ellipse(-12,-12,7,4,-.7,0,TAU);x.fill();x.restore()}
+ // twinkling sparkle gifs
+ for(let i=0;i<26;i++){const a=i*2.399,r=60+((i*89)%(W*.44));
+  const sx=W/2+Math.cos(a)*r,sy=H*.42+Math.sin(a)*r*.9;
+  const tw=Math.max(0,Math.sin(t*2.6+i*1.7));if(tw<.6)continue;
+  x.save();x.translate(sx,sy);x.rotate(t*.8+i);
+  x.fillStyle=`rgba(255,236,180,${tw})`;const L=10*tw;
+  x.beginPath();x.moveTo(0,-L);x.lineTo(2.4,0);x.lineTo(0,L);x.lineTo(-2.4,0);x.fill();
+  x.beginPath();x.moveTo(-L,0);x.lineTo(0,2.4);x.lineTo(L,0);x.lineTo(0,-2.4);x.fill();x.restore()}
 }
-function render(){
-  $('chats').innerHTML=chats.map(c=>`<button class="chat-item ${c.id===cur?'active':''}" onclick="cur=${c.id};render()">${esc(c.title)}</button>`).join('');
-  const c=chat(); $('wrap').innerHTML=c?c.msgs.map(m=>m.img
-    ?`<div class="msg ai"><img src="${m.img}"><div>${esc(m.content)}</div></div>`
-    :`<div class="msg ${m.role==='user'?'user':'ai'}">${m.role==='user'?esc(m.content):md(m.content)}</div>`).join('')
-    :'<div style="text-align:center;color:#93a4c3;margin-top:18vh"><h2>কী সাহায্য করতে পারি?</h2><p>বাম পাশে API key paste করে chat শুরু করো।</p></div>';
-  $('msgs').scrollTop=$('msgs').scrollHeight;
-}
-if(!chats.length)newChat(); else render();
-$('new').onclick=newChat;
-$('menu').onclick=()=>$('side').classList.toggle('open');
-$('saveKey').onclick=()=>{localStorage.setItem('museKey',$('key').value.trim());alert('Key save হয়েছে ✔')};
-$('saveApi').onclick=()=>{localStorage.setItem('museApiBase',$('apiBase').value.trim());alert('Server URL save হয়েছে ✔')};
-$('clearKey').onclick=()=>{localStorage.removeItem('museKey');$('key').value='';alert('Key মুছে ফেলা হয়েছে')};
-$('modes').onclick=e=>{if(e.target.dataset.m){mode=e.target.dataset.m;document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
-  $('input').placeholder=mode==='image'?'কী ছবি বানাতে চাও লেখো…':mode==='code'?'Coding-এর কাজ লেখো…':'Message লেখো…';
-  if(mode==='code')$('model').value='muse-wonder-1.0';}};
-$('attach').onclick=()=>$('file').click();
-$('file').onchange=()=>{const f=$('file').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{attached=r.result;$('attach').textContent='🖼️'};r.readAsDataURL(f)};
-async function send(){
-  const text=$('input').value.trim(); if(!text)return;
-  const key=localStorage.getItem('museKey')||$('key').value.trim();
-  if(!key){alert('আগে বাম পাশে Muse API key paste করে Save করো');return}
-  const c=chat(); if(c.title==='New chat')c.title=text.slice(0,40);
-  c.msgs.push({role:'user',content:text}); $('input').value=''; render();
-  const ai={role:'assistant',content:'ভাবছি…'}; c.msgs.push(ai); render();
-  try{
-    if(mode==='image'){
-      const r=await fetch(API()+'/images/generations',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
-        body:JSON.stringify({model:'muse-image-2.0',prompt:text})});
-      const j=await r.json(); if(!r.ok)throw new Error(j.error?.message||JSON.stringify(j).slice(0,300));
-      const b64=j.data?.[0]?.b64_json; if(!b64)throw new Error('ছবি পাওয়া যায়নি');
-      ai.content=text; ai.img='data:image/png;base64,'+b64;
-    }else{
-      const sys=mode==='code'?'You are an expert coding assistant. Give complete, working code with brief explanation.':'You are a helpful assistant. Reply in the user language.';
-      const history=c.msgs.slice(0,-2).filter(m=>!m.img).map(m=>({role:m.role,content:m.content}));
-      const userContent=attached?[{type:'text',text},{type:'image_url',image_url:{url:attached}}]:text;
-      const r=await fetch(API()+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
-        body:JSON.stringify({model:$('model').value,stream:true,messages:[{role:'system',content:sys},...history,{role:'user',content:userContent}]})});
-      if(!r.ok)throw new Error((await r.text()).slice(0,300));
-      ai.content=''; const reader=r.body.getReader(),dec=new TextDecoder(); let buf='';
-      while(true){const{done,value}=await reader.read(); if(done)break;
-        buf+=dec.decode(value,{stream:true});
-        for(const line of buf.split('\n')){ if(!line.startsWith('data:'))continue;
-          const d=line.slice(5).trim(); if(d==='[DONE]')continue;
-          try{const j=JSON.parse(d); ai.content+=j.choices?.[0]?.delta?.content||'';
-            if(j.usage)$('usage').textContent=`tokens: in ${j.usage.prompt_tokens} · out ${j.usage.completion_tokens}`;
-          }catch(e){}}
-        buf=buf.slice(buf.lastIndexOf('\n')+1); render();
-      }
-      attached=null;$('attach').textContent='📎';
-    }
-  }catch(e){ai.content='⚠️ Error: '+e.message+'\n\nKey ঠিক আছে কিনা আর balance আছে কিনা dev.meta.ai-তে check করো।'}
-  save(); render();
-}
-$('send').onclick=send;
-$('input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+function frame(now){const dt=Math.min((now-last)/1000,.033);last=now;const t=(now-t0)/1000;
+ x.globalCompositeOperation='source-over';x.globalAlpha=1;
+ if(fx=='fire'){x.clearRect(0,0,W,H);premiumLayer(t);fireworks(t,dt)}
+ else{x.clearRect(0,0,W,H);premiumLayer(t);if(fx=='heart')intro(t);
+  for(const o of items){
+   if(fx=='heart'){const a=o.k*.0914,fill=o.k%4?1:Math.sqrt((o.k*.618)%1),sc=Math.min(W/44,H/84)*(1+.07*Math.pow(Math.sin(t*2.6),8))*fill,q=1-(1-Math.min(t/3,1))**3;
+    const hx=16*Math.sin(a)**3*sc,hy=(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*sc,hz=(o.r-.5)*sc*9,ry=Math.sin(t*.7)*.75;
+    const X=W/2+hx*Math.cos(ry)+hz*Math.sin(ry),depth=hz*Math.cos(ry)-hx*Math.sin(ry),Y=H*.62-hy,z=(6+o.r*9)*(1+depth/300);
+    x.globalAlpha=.55+.45*Math.abs(Math.sin(t*2+o.a));x.drawImage(glow(o.k%9?340:42),o.x+(X-o.x)*q-z/2,o.y+(Y-o.y)*q-z/2,z,z);x.globalAlpha=1}
+   else if(fx=='petal'){o.y+=o.v*40*dt;o.x+=Math.sin(t+o.a)*18*dt;if(o.y>H+20)o.y=-20;x.save();x.translate(o.x,o.y);x.rotate(o.a+t*o.v*.6);x.scale(1,.35+.65*Math.abs(Math.sin(t*o.v+o.a)));const z=14+o.r*18;x.drawImage(PETAL,-z/2,-z/2,z,z);x.restore()}
+   else if(fx=='flower'){const g=Math.max(0,Math.min((t-o.d)/1.8,1)),e=1-(1-g)**3;if(!g)continue;const top=H-(H-o.y)*e,sway=Math.sin(t*.9+o.a)*6;
+    x.strokeStyle='#2f7a55';x.lineWidth=2.5;x.beginPath();x.moveTo(W/2+(o.x-W/2)*.35,H);x.quadraticCurveTo(o.x,H*.9,o.x+sway,top);x.stroke();
+    x.fillStyle='#3f9b68';x.beginPath();x.ellipse(o.x+(o.k%2?9:-9),top+(H-top)*.35,13*e,5*e,o.k%2?-.6:.6,0,TAU);x.fill();
+    x.save();x.translate(o.x+sway,top);x.rotate(o.a+(1-e)*2+Math.sin(t*.5+o.k)*.08);const z=o.s*e*1.35;x.drawImage(ROSES[o.k%6],-z/2,-z/2,z,z);x.restore()}
+   else{const X=o.x+Math.sin(t*.4*o.v+o.a)*40,Y=o.y+Math.cos(t*.5*o.v+o.k)*30,z=6+o.r*14;x.globalAlpha=.45+.55*Math.abs(Math.sin(t*o.v+o.a));x.drawImage(glow(o.k%3?48:165),X-z/2,Y-z/2,z,z);x.globalAlpha=1}
+  }
+  butterflies(t,dt)}
+ requestAnimationFrame(frame)}
+function show(){const s=SCENES[i];fx=s.fx;items=[];sparks=[];rockets=[];smoke=[];flash=0;
+ bf=Array.from({length:{heart:7,petal:5,flower:9,fly:8,fire:0}[fx]},(_,k)=>({x:R()*W,y:H*(.35+R()*.55),a:R()*TAU,v:25+R()*35,w:7+R()*5,p:R()*9,c:k%4,s:18+R()*16}));t0=performance.now();next=0;
+ document.body.style.backgroundColor=s.bg;$('h').textContent=s.h;$('p').replaceChildren(...s.p.split('\n').map((l,k)=>{const e=document.createElement('span');e.textContent=l;e.style.animationDelay=.4+k*.7+'s';return e}));$('b').textContent=s.b;
+ if(GIF&&i==2){$('g').src=GIF;$('g').hidden=false}else $('g').hidden=true;
+ const n={heart:220,petal:38,flower:52,fly:60,fire:0}[fx];
+ for(let k=0;k<n;k++)items.push({x:R()*W,y:R()*H,a:R()*TAU,r:R(),v:.4+R(),k});
+ if(fx=='flower')items.forEach((o,k)=>{o.x=(k%12+R())*W/12;o.y=H*(.63+.22*R());o.d=k*.06;o.s=42+R()*48});
+ $('m').style.opacity=1}
+$('b').onclick=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}chime();$('b').disabled=true;$('m').style.opacity=0;setTimeout(()=>{i=(i+1)%SCENES.length;show();$('b').disabled=false},700)};
+
+show();requestAnimationFrame(t=>{last=t;frame(t)});
 </script></body></html>
